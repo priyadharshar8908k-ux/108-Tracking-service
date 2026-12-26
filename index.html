@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#b51224">
+  <title>108 TRACK | Smart Ambulance Tracking</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">108</span><span><b>108 TRACK</b><small>Smart Ambulance Tracking</small></span></a>
+  <div class="top-actions"><span class="demo-pill">PROTOTYPE DEMO</span><button class="outline" id="resetDemo">Reset demo data</button></div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div><p class="eyebrow">TRACK • NOTIFY • RESPOND</p><h1>Emergency response,<br><em>with better visibility.</em></h1>
+      <p>One place for request management, ambulance assignment and journey updates.</p></div>
+    <div class="hero-stat"><span class="pulse"></span><div><b>Prototype mode</b><small>Not connected to official 108 / police services</small></div></div>
+  </section>
+
+  <nav class="tabs" aria-label="Portals">
+    <button class="tab active" data-tab="user"> <span>01</span> User Portal</button>
+    <button class="tab" data-tab="admin"><span>02</span> Admin Portal</button>
+    <button class="tab" data-tab="driver"><span>03</span> Driver Portal</button>
+  </nav>
+
+  <section id="user" class="portal active">
+    <div class="section-head"><div><p class="eyebrow">CALLER EXPERIENCE</p><h2>Request and track</h2><p>Enter the incident address. GPS is stored separately and does not overwrite it.</p></div><span class="tag">User portal</span></div>
+    <div class="grid two">
+      <article class="card">
+        <h3>Request an ambulance</h3>
+        <form id="requestForm">
+          <label>Your name<input name="name" required maxlength="70" placeholder="Enter name"></label>
+          <label>Mobile number<input name="phone" required inputmode="tel" pattern="[0-9 +()-]{8,18}" placeholder="Contact number"></label>
+          <label>Incident address<textarea name="address" required rows="2" placeholder="Street, area, city"></textarea></label>
+          <label>Nearby landmark<input name="landmark" placeholder="School, bus stop, shop..."></label>
+          <div class="inline-fields">
+            <label>Emergency category<select name="category"><option>Medical emergency</option><option>Road accident</option><option>Pregnancy-related emergency</option><option>Other</option></select></label>
+            <label>Priority<select name="priority"><option value="High">High</option><option value="Medium">Medium</option><option value="Critical">Critical</option></select></label>
+          </div>
+          <div class="gps-box"><div><b>GPS location (separate)</b><small id="gpsStatus">Not captured yet</small></div><button type="button" class="outline" id="captureGps">Capture GPS</button></div>
+          <input type="hidden" name="lat"><input type="hidden" name="lng"><input type="hidden" name="accuracy">
+          <button class="primary full" type="submit">Create request &amp; generate ID</button>
+        </form>
+        <p class="hint">Demo only: use fictional details. Do not enter real patient information.</p>
+      </article>
+      <article class="card">
+        <h3>Track using Emergency ID</h3>
+        <form id="trackForm" class="track-form"><label>6-digit Emergency ID<input name="id" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="e.g. 482193"></label><button class="primary" type="submit">Track</button></form>
+        <div id="trackingResult" class="empty-state">Your tracking details will appear here.</div>
+        <div class="sos-panel"><div><b>One-touch SOS concept</b><p>Creates a demo alert record. It does not contact an ambulance, police or family.</p></div><button id="sosBtn" class="danger">Demo SOS</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="admin" class="portal">
+    <div class="section-head"><div><p class="eyebrow">DISPATCH MANAGEMENT</p><h2>Admin dashboard</h2><p>Review requests, verify locations and assign a suitable ambulance.</p></div><span class="tag">Admin portal</span></div>
+    <div class="stats">
+      <div class="stat"><small>Total requests</small><b id="totalCount">0</b></div>
+      <div class="stat"><small>Unassigned</small><b id="unassignedCount">0</b></div>
+      <div class="stat"><small>Active journeys</small><b id="activeCount">0</b></div>
+      <div class="stat"><small>Completed</small><b id="completedCount">0</b></div>
+    </div>
+    <div class="grid two admin-grid">
+      <article class="card"><div class="card-title"><h3>Request queue</h3><span class="tag">Newest first</span></div><div id="requestList" class="request-list"></div></article>
+      <article class="card"><h3>Ambulance fleet</h3><p class="muted">Sample fleet for demonstration. Replace with verified fleet records.</p><div id="fleetList" class="fleet-list"></div></article>
+    </div>
+    <article class="card"><h3>Assignment &amp; verification</h3><div id="assignmentPanel" class="empty-state">Select a request from the queue to manage it.</div></article>
+    <article class="card"><h3>Activity log</h3><div id="auditLog" class="audit-list"></div></article>
+  </section>
+
+  <section id="driver" class="portal">
+    <div class="section-head"><div><p class="eyebrow">JOURNEY UPDATES</p><h2>Driver workspace</h2><p>View assigned jobs, update progress and share GPS during an active demo journey.</p></div><span class="tag">Driver portal</span></div>
+    <div class="grid two">
+      <article class="card"><h3>Assigned requests</h3><label>Demo driver<select id="driverSelect"><option>Arun Kumar</option><option>Ramesh</option><option>Meena</option><option>Senthil</option></select></label><div id="driverJobs" class="request-list"></div></article>
+      <article class="card"><h3>GPS sharing</h3><p class="muted">Uses this device's browser location permission. Keep the page open. This demo stores updates in this browser only.</p>
+        <div id="driverGpsStatus" class="gps-box"><b>GPS not active</b><small>Start sharing when an assigned demo journey is active.</small></div>
+        <div class="button-row"><button class="primary" id="startGps">Start GPS sharing</button><button class="outline" id="stopGps" disabled>Stop</button></div>
+        <div id="driverCoords" class="coords">No coordinates received.</div>
+      </article>
+    </div>
+  </section>
+
+  <footer><b>108 TRACK</b> · Educational prototype · <span>Not an official emergency service</span></footer>
+</main>
+<div id="toast" role="status" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
